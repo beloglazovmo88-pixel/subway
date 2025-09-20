@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Прогрессбар</title>
+<style>
+  body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 50px auto;
+  }
+  .bar-container {
+    position: relative;
+    width: 400px;
+    height: 40px;
+    margin: 20px auto;
+    background: #333;
+    border-radius: 0;
+    overflow: hidden;
+    border: 5px solid rgba(0,0,0,0.8); /* жирная черная обводка */
+  }
+  .left, .right {
+    height: 100%;
+    transition: width 0.3s ease;
+    position: absolute;
+    top: 0;
+  }
+  .left {
+    left: 0;
+    background: #f44336;
+    width: 50%;
+    border-radius: 0;
+  }
+  .right {
+    right: 0;
+    background: #2196f3;
+    width: 50%;
+    border-radius: 0;
+  }
+  .left-number, .right-number {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 3px 3px 8px #000;
+    pointer-events: none;
+  }
+  .left-number { left: 10px; color: white; }
+  .right-number { right: 10px; color: white; }
+</style>
+</head>
+<body>
+
+<div class="bar-container">
+  <div id="left" class="left"></div>
+  <div id="right" class="right"></div>
+  <div id="leftNumber" class="left-number">0</div>
+  <div id="rightNumber" class="right-number">0</div>
+</div>
+
+<script>
+let leftScore = 0;
+let rightScore = 0;
+
+function update() {
+  const total = leftScore + rightScore;
+  let leftPercent = 50;
+  let rightPercent = 50;
+
+  if (total > 0) {
+    leftPercent = (leftScore / total) * 100;
+    rightPercent = 100 - leftPercent;
+  }
+
+  document.getElementById('left').style.width = leftPercent + '%';
+  document.getElementById('right').style.width = rightPercent + '%';
+
+  document.getElementById('leftNumber').textContent = leftScore;
+  document.getElementById('rightNumber').textContent = rightScore;
+}
+
+// клавиши 1 и 2
+document.addEventListener('keydown', (event) => {
+  if (event.key === '1') {
+    leftScore++;
+    update();
+  }
+  if (event.key === '2') {
+    rightScore++;
+    update();
+  }
+});
+
+update();
+</script>
+
+</body>
+</html>
